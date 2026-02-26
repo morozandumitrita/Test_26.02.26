@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<head>
+
+<title>Curbe</title>
+<style>
+canvas {
+    border: 1px solid black;
+}
+</style>
+</head>
+<body>
+<h1>Curbe</h1>
+<canvas id="myCanvas" width="600" height="400"></canvas>
+
+<script>
+    
+const canvas = document.getElementById("myCanvas");
+const ctx = canvas.getContext("2d");
+
+
+
+ctx.beginPath();
+ctx.moveTo(50, 70);
+ctx.bezierCurveTo(150, 50, 200, 170, 300, 100);
+ctx.bezierCurveTo(340, 30, 250, 55, 270, 90);
+ctx.bezierCurveTo(220,20,350,10,320,100);
+ctx.quadraticCurveTo(280,190,140,100);
+ctx.quadraticCurveTo(90,65,50,70);
+
+ctx.strokeStyle="#4bc6f3";
+ctx.fillStyle="#4bc6f3";
+ctx.fill();
+
+
+
+ctx.stroke();
+
+
+const offsetX = 0;
+const offsetY = 145;
+
+
+const minX = 20;
+const maxX = 340; 
+
+// Functie pentru oglindire orizontala
+function oglinditX(x) {
+    return maxX - (x - minX) + offsetX;
+}
+
+// Functie pentru inversare verticala
+function inversY(y) {
+    return canvas.height - y - offsetY;
+}
+
+// Curba inversata + oglindita
+ctx.beginPath();
+ctx.moveTo(oglinditX(50), inversY(70));
+ctx.bezierCurveTo(
+    oglinditX(150), inversY(50),
+    oglinditX(200), inversY(170),
+    oglinditX(300), inversY(100)
+);
+ctx.bezierCurveTo(
+    oglinditX(340), inversY(30),
+    oglinditX(250), inversY(55),
+    oglinditX(270), inversY(90)
+);
+ctx.bezierCurveTo(
+    oglinditX(220), inversY(20),
+    oglinditX(350), inversY(10),
+    oglinditX(320), inversY(100)
+);
+ctx.quadraticCurveTo(
+    oglinditX(280), inversY(190),
+    oglinditX(140), inversY(100)
+);
+ctx.quadraticCurveTo(
+    oglinditX(90), inversY(65),
+    oglinditX(50), inversY(70)
+);
+ctx.strokeStyle = "#29a7e1";
+ctx.fillStyle = "#29a7e1";
+ctx.fill();
+ctx.stroke();
+</script>
+
+
+
+
+
+</body>
+</html>
